@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自動売買を24時間回すならVPSか自宅PCか | αとコード</title>
+<meta name="description" content="自動売買ツールを24時間稼働させる環境として、VPSと自宅PCをコスト・安定性・手間の観点で比較しました。どちらが正解ではなく、条件で選び方が変わります。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a class="site-title" href="index.html">αとコード</a>
+    <div class="site-tagline">投資×テクノロジーの記録</div>
+    <nav>
+      <a href="index.html">トップ</a>
+      <a href="profile.html">運営者について</a>
+      <a href="disclosure.html">広告表記・免責</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="article-date">2026-12-01 / カテゴリ: 自動売買・ツール開発</p>
+  <h1>自動売買を24時間回すならVPSか自宅PCか</h1>
+
+  <p>自動売買ツールを回し始めると最初にぶつかるのが「どこで24時間動かすか」です。自宅PCとVPS、それぞれに言い分があるので、観点を整理します。</p>
+
+  <h2>コスト</h2>
+  <p><strong>自宅PC</strong>：追加の月額費用は電気代だけです。小型PCの消費電力を20Wと仮定すると、24時間×30日で約14.4kWh。電気料金の単価を31円/kWhとすると月450円前後が目安です（電力会社や契約で変動します）。ただし、専用機を買うなら初期費用がかかります。</p>
+  <p><strong>VPS</strong>：Windows VPSだと月1,500〜3,000円程度、Linux VPSなら月数百円〜が相場です。初期費用はほぼゼロで、電気代も込みの価格です。</p>
+
+  <h2>安定性</h2>
+  <p>自宅PCの弱点は、停電、Windows Updateの自動再起動、回線トラブルで止まることです。売買の最中に止まると、そのままリスクになります。VPSはデータセンター側で電源と回線が管理されるため、この種の停止は起きにくいです。</p>
+  <p>一方で、VPSでもサービス側のメンテナンスや障害はあります。「絶対に止まらない」環境はないので、どちらを選んでも「止まったときにどう検知するか」は別途考える必要があります。</p>
+
+  <h2>手間と自由度</h2>
+  <p>自宅PCは手元にあるので、ツールの調整や画面確認がその場でできます。VPSはリモートデスクトップ越しの操作になり、スペック変更に強い代わりに、接続まわりの一手間があります。</p>
+  <p>また、楽天RSSのような「特定のPC環境で動くツール」は、そのツールの動作環境（Windows、Excel等）がVPSで揃えられるかを先に確認する必要があります。</p>
+
+  <h2>選び方の目安</h2>
+  <ul>
+    <li>検証・練習段階で、止まっても実害がないなら自宅PCで十分</li>
+    <li>実際に資金を入れて回すなら、停止リスクの小さいVPSを検討する価値がある</li>
+    <li>どちらでも、証券会社やツール提供元の利用条件（自動売買の可否を含む）は事前に確認する</li>
+  </ul>
+  <p>環境選びは「安さ」より「止まったときの被害」で考えるのが実務的だと思います。</p>
+
+  <p class="pr-note">料金や電気代は記事作成時点の目安です。最新の条件は各サービスの公式サイトでご確認ください。この記事は特定の売買を推奨するものではありません。</p>
+</main>
+<footer>
+  <div class="footer-inner">
+    <a href="profile.html">運営者について</a>
+    <a href="disclosure.html">広告表記・免責事項</a>
+    <div>© 2026 αとコード</div>
+  </div>
+</footer>
+</body>
+</html>

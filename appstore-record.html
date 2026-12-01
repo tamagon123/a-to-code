@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhoneアプリをApp Storeに出すまでの全記録 | αとコード</title>
+<meta name="description" content="個人開発のiPhoneアプリ「Music Review」をApp Storeに提出するまでの記録。開発の詰まりどころ、提出準備、App Reviewからの返信と再提出までを事実ベースでまとめました。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a class="site-title" href="index.html">αとコード</a>
+    <div class="site-tagline">投資×テクノロジーの記録</div>
+    <nav>
+      <a href="index.html">トップ</a>
+      <a href="profile.html">運営者について</a>
+      <a href="disclosure.html">広告表記・免責</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="article-date">2026-12-01 / カテゴリ: アプリ開発ログ</p>
+  <h1>iPhoneアプリをApp Storeに出すまでの全記録</h1>
+
+  <p>個人開発のiPhoneアプリ「Music Review」を作って、App Storeに提出しました。Apple Musicで再生中の曲を自動表示して、そのまま★評価とレビューを保存できるアプリです。この記事は、提出までの記録です（この記事の時点では審査結果待ち）。</p>
+
+  <h2>アプリの概要</h2>
+  <ul>
+    <li>再生中の曲・アーティスト・アルバムを自動表示</li>
+    <li>曲／アーティスト／アルバム単位で★1〜5とレビューを保存（端末内のみ）</li>
+    <li>アーティストの人気曲一覧、再生／次に再生／最後に追加</li>
+    <li>広告バナー（AdMob）あり、それ以外の課金なし・無料</li>
+  </ul>
+
+  <h2>開発で詰まったところ</h2>
+  <p>一番の山場は、アーティストの人気曲を取る部分でした。当初はMusicKitで実装したのですが、実機でどうしてもエラーが解けず、最終的に公開APIであるiTunes Search APIに切り替えて解決しました。「正攻法がダメなら、要件を満たす別の経路を探す」というのは、個人開発では大事な割り切りだと思います。</p>
+  <p>もうひとつは広告SDKの初期化まわりで、設定がInfo.plistに正しく反映されず起動直後に固まる問題がありました。原因はビルド設定の展開のされ方で、地味ですがハマると長いタイプのやつです。</p>
+
+  <h2>提出準備で必要だったもの</h2>
+  <ul>
+    <li>プライバシーポリシーとサポートページ（GitHub Pagesで公開）</li>
+    <li>スクリーンショット（シミュレータで撮影）</li>
+    <li>年齢レーティング、App Privacy（データ収集の申告）</li>
+    <li>価格設定（無料）とコンテンツ権利の回答</li>
+  </ul>
+  <p>コードを書く時間より、こうした「提出物」を揃える時間のほうが長かった印象です。</p>
+
+  <h2>App Reviewからの返信と再提出</h2>
+  <p>初回提出後、Guideline 2.1「情報が必要」という返信がありました。機能の不具合ではなく、確認のための追加情報の要求です。求められたのは、実機での操作を映した画面録画と、アプリの目的・対象ユーザー・外部サービスの利用状況などを詳しく書いた審査メモでした。</p>
+  <p>実機で一連の操作を録画し、審査メモを全面的に書き直して、同日中に再提出しました。返信が来ても、求められている情報を正確に返せば前に進む、というのが実感です。</p>
+
+  <h2>まとめ</h2>
+  <p>個人開発の山場は「作る」より「出す」のほうにありました。審査対応も含めて、出すまでの全工程が次に作るものへの経験値になります。結果が出たら、この記事に追記します。</p>
+</main>
+<footer>
+  <div class="footer-inner">
+    <a href="profile.html">運営者について</a>
+    <a href="disclosure.html">広告表記・免責事項</a>
+    <div>© 2026 αとコード</div>
+  </div>
+</footer>
+</body>
+</html>
