@@ -211,3 +211,72 @@ footer {
   .cat-name { flex-basis: auto; }
   h1 { font-size: 23px; }
 }
+
+/* ===== UI/UX改善 2026-12-18 =====
+   学習の反映: 全画面で一定だった密度・大きさを崩す（フィーチャー行・階層）、
+   タップ領域44px、フォーカス可視化、動きの抑制設定への配慮、スマホの読みやすさ。 */
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font-size: 16px; overflow-wrap: break-word; }
+h1, h2, .article-title { text-wrap: balance; }
+a { -webkit-tap-highlight-color: transparent; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ナビ・フッターのタップ領域 */
+header nav a { padding: 10px 4px; }
+.footer-inner a { padding: 10px 2px; }
+
+/* 記事一覧: 先頭をフィーチャーとして大きく、以降は通常密度 */
+.article-list li:first-child .article-row { padding: 26px 4px 22px; }
+.article-list li:first-child .article-title {
+  font-family: var(--serif); font-size: 21px; line-height: 1.6; font-weight: 600;
+}
+.article-row { min-height: 44px; }
+.article-row:active { background: rgba(20,19,16,0.05); }
+.article-title { line-height: 1.65; }
+
+/* 本文の階層と読みやすさ */
+main p { line-height: 1.95; }
+main img { max-width: 100%; height: auto; display: block; margin: 20px auto; }
+main table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 18px; }
+main th, main td { border-bottom: 1px solid var(--hairline); padding: 9px 8px; text-align: left; line-height: 1.7; }
+main blockquote {
+  margin: 0 0 18px; padding: 4px 0 4px 16px;
+  border-left: 3px solid var(--accent); color: var(--ink-soft);
+}
+main code { font-size: 0.92em; background: rgba(20,19,16,0.06); padding: 1px 5px; border-radius: 3px; }
+main pre { overflow-x: auto; background: rgba(20,19,16,0.06); padding: 14px 16px; font-size: 13px; line-height: 1.7; }
+main pre code { background: none; padding: 0; }
+main a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.article-list a, header nav a, .footer-inner a, .site-title { text-decoration: none; }
+
+/* 読了プログレス（対応ブラウザのみ、非対応でも無害） */
+@supports (animation-timeline: scroll()) {
+  body::before {
+    content: ""; position: fixed; inset: 0 auto auto 0; height: 3px; width: 100%;
+    background: var(--accent); transform-origin: left; transform: scaleX(0);
+    animation: read-progress linear; animation-timeline: scroll(root);
+    z-index: 10;
+  }
+  @keyframes read-progress { to { transform: scaleX(1); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .article-row, header nav a::after { transition: none; }
+  .article-row:hover { transform: none; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 15.5px; }
+  header { padding: 24px 14px 0; }
+  .masthead-frame { padding: 16px 10px 12px; }
+  .site-tagline { margin-top: 18px; }
+  header nav { gap: 14px; margin-top: 8px; }
+  main { margin-top: 24px; padding: 28px 18px 40px; }
+  .lead { font-size: 16px; line-height: 1.95; margin-bottom: 22px; }
+  h2 { margin-top: 34px; font-size: 18px; }
+  .article-list li:first-child .article-title { font-size: 19px; }
+  .article-row { padding: 14px 2px; }
+  .footer-inner { padding: 14px 18px; gap: 8px 18px; }
+  .footer-inner div { margin-left: 0; width: 100%; }
+}
